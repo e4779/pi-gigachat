@@ -41,9 +41,7 @@
 	"scripts": {
 		"build": "rm -rf dist && tsc -p tsconfig.build.json",
 		"clean": "rm -rf dist",
-		"check": "biome check --write --error-on-warnings src package.json README.md && tsc --noEmit",
-		"prepare": "npm run build",
-		"prepublishOnly": "npm run build && npm run check"
+		"check": "biome check --write --error-on-warnings src package.json README.md && tsc --noEmit"
 	},
 	"publishConfig": {
 		"access": "public"

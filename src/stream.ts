@@ -796,7 +796,7 @@ async function readResponseData(value: unknown): Promise<unknown> {
 			body +=
 				typeof chunk === "string"
 					? chunk
-					: Buffer.from(chunk).toString("utf-8");
+					: new TextDecoder().decode(chunk);
 		}
 		return tryParseJson(body);
 	}

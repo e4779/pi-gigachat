@@ -502,7 +502,7 @@ async function* readNodeStream(
 	for await (const chunk of stream) {
 		yield typeof chunk === "string"
 			? chunk
-			: Buffer.from(chunk).toString("utf-8");
+			: new TextDecoder().decode(chunk);
 	}
 }
 
